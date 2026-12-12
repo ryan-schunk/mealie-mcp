@@ -165,6 +165,10 @@ from resources.shopping import get_shopping_lists, get_shopping_list_detail
 # Create MCP server
 mcp = FastMCP("mealie")
 
+# GET /health for Docker/Uptime Kuma (served by the HTTP transport only)
+import health as _health
+_health.register(mcp)
+
 
 # =============================================================================
 # Tools - Actions the AI can perform
