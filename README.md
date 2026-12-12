@@ -123,6 +123,20 @@ Restart Claude Code and try:
 Can you search for recipes in Mealie?
 ```
 
+### Health Check
+
+With `MCP_TRANSPORT=http`, the server answers `GET /health` (no auth):
+
+- `200 {"status":"ok","checks":{"config":"ok","mealie":"ok","auth":"ok"}}` when Mealie
+  answers `/api/app/about` and accepts `MEALIE_API_TOKEN` on `/api/users/self`
+- `503 {"status":"fail","checks":{...}}` otherwise, naming the failed check
+  (e.g. `"auth":"token rejected (HTTP 401)"`, `"mealie":"timeout"`)
+
+Each probe times out after `HEALTH_TIMEOUT_SECONDS` (default 4) and results are cached
+for `HEALTH_CACHE_SECONDS` (default 15). The image has a Docker `HEALTHCHECK`
+(`python -m src.health`, every 60s) that uses this endpoint in HTTP mode and runs the
+same checks in-process in stdio mode.
+
 ## Usage Examples
 
 ### Clearing Optional Fields

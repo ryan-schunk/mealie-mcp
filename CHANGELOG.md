@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Added `GET /health` (HTTP transport): 200 only when Mealie answers `/api/app/about` and accepts the token on `/api/users/self`, else 503 naming the failed check. Tunable with `HEALTH_TIMEOUT_SECONDS` (default 4) and `HEALTH_CACHE_SECONDS` (default 15)
+- Added Docker `HEALTHCHECK` (`python -m src.health`) that uses `/health` in HTTP mode and runs the checks in-process in stdio mode
 - Added event notifications management with 6 new MCP tools (Batch 2 - Phase 2.3)
 - Added `mealie_notifications_list` tool to list all event notifications with pagination
 - Added `mealie_notifications_create` tool to create Apprise-based notifications for Mealie events
